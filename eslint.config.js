@@ -8,13 +8,13 @@ module.exports = defineConfig([
   },
   {
     rules: {
-      'react/display-name': 'off',
+      'react/display-name': 'off'
     },
   },
   {
     files: ['src/components/tabCustom.tsx'],
     rules: {
       'react-hooks/immutability': 'off'
-    }
+    },
   }
 ]);

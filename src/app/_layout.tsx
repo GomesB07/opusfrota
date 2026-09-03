@@ -4,7 +4,11 @@ import { ThemeProvider } from "@/theme/ThemeProvider";
 import { useColorScheme } from "react-native";
 import {StatusBar} from 'expo-status-bar'
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import ModalCustom from "@/components/modalCustom";
+
+export const unstable_settings = {
+    // anchor: '(tabs)'
+    anchor: 'loginAndRegister/index'
+}
 
 
 const StackLayout = () => {
@@ -16,6 +20,15 @@ const StackLayout = () => {
             <ThemeProvider name="brand">
                 <Stack screenOptions={{headerShown: false}}>
                     <Stack.Screen name="(tabs)" />
+                    <Stack.Screen 
+                        name="modal"
+                        options={{
+                            presentation: 'formSheet',
+                            sheetCornerRadius: 25,
+                        }}
+                    />
+
+                    <Stack.Screen name="loginAndRegister" />
                 </Stack>
                 <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} animated />
             </ThemeProvider>

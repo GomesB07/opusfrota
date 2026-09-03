@@ -118,7 +118,7 @@ const TabCustom = (props: TabCustomProps) => {
                     <Feather
                       name={getFeather(route.name)}
                       size={25}
-                      color={themes.brand.light['--color-text-primary']}
+                      color={themes.brand.light['--color-icons-tabbar']}
                     />
                   </TouchableOpacity>
                 </LinearGradient>
@@ -144,7 +144,7 @@ const TabCustom = (props: TabCustomProps) => {
                         color={
                           focused
                             ? themes.brand.light['--color-primary']
-                            : themes.brand.light['--color-text-primary']
+                            : themes.brand.light['--color-icons-tabbar']
                         }
                       />
                     ) : (
@@ -155,7 +155,7 @@ const TabCustom = (props: TabCustomProps) => {
                           color={
                             focused
                               ? themes.brand.light['--color-primary']
-                              : themes.brand.light['--color-text-primary']
+                              : themes.brand.light['--color-icons-tabbar']
                           }
                         />
                       </View>
@@ -182,21 +182,23 @@ const TabCustom = (props: TabCustomProps) => {
         style={{ opacity: opacitySelectContent }}>
         <TouchableOpacity
           className={styles.buttonChooseAction}
-          style={{ backgroundColor: themes.brand.light['--color-primary'] }}>
+          style={{ backgroundColor: themes.brand.light['--color-primary'] }}
+        >          
           <MaterialDesignIcons
             name="map-marker-distance"
             size={20}
-            color={themes.brand.light['--color-text-primary']}
+            color={themes.brand.light['--color-icons-tabbar']}
           />
           <Text className={styles.textButtonChoose}>Nova Rota</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           className={styles.buttonChooseAction}
-          style={{ backgroundColor: '#000', borderWidth: 1, borderColor: '#4a4a4a' }}>
+          style={{ backgroundColor: '#000', borderWidth: 1, borderColor: themes.brand.light['--color-border-gray'] }}>
           <MaterialDesignIcons
             name="car"
             size={20}
-            color={themes.brand.light['--color-text-primary']}
+            color={themes.brand.light['--color-icons-tabbar']}
           />
           <Text className={styles.textButtonChoose}>Novo Veículo</Text>
         </TouchableOpacity>
@@ -225,7 +227,7 @@ export default TabCustom;
 
 const styles = {
   container:
-    'w-[95%] bg-[#1B1B1B] absolute bottom-[40] left-[2.5%] rounded-2xl flex flex-row justify-around items-center border-[#2C2C2C]',
+    'w-[95%] bg-[#1B1B1B] absolute bottom-[40] left-[2.5%] rounded-2xl flex flex-row justify-around items-center border border-(--color-border-gray)',
   buttonIcon: 'w-[15%] h-[80%] flex justify-center items-center rounded-xl',
   containerButtonPlus: 'w-[60px] h-[60px] top-[-20]',
   buttonPlus: 'h-full w-full justify-center items-center',
@@ -234,7 +236,7 @@ const styles = {
     'w-[80%] h-[50] flex items-center justify-center rounded-xl flex-row gap-2 bg-gray-700',
   buttonChooseActionCancel:
     'w-[80%] h-[50] bg-(--color-error) flex items-center justify-center rounded-xl flex-row gap-2',
-  textButtonChoose: 'text-(--color-text-primary) font-semibold',
+  textButtonChoose: 'text-(--color-text-icons) font-semibold',
   textButtonChooseCancel: 'font-semibold text-(--color-text-cancel)',
   containerFocusedCircle: 'w-[15%] h-[5px] absolute bottom-[15px] items-center',
   focusedCircle: 'w-[5px] bg-(--color-primary) h-[5px] rounded-full',
